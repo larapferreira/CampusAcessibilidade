@@ -128,10 +128,8 @@ public class MainActivity extends AppCompatActivity {
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(UNIR_CAMPUS, 16f));
         carregarPontos(spinnerFiltro.getSelectedItem().toString());
 
-        // Cadastro direto ao tocar no mapa
         mMap.setOnMapClickListener(latLng -> cadastrarDireto(latLng));
 
-        // Consulta ao tocar no marcador
         mMap.setOnMarkerClickListener(marker -> {
             String[] p = dadosMarcadores.get(marker.getId());
             if (p != null) {
